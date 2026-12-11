@@ -32,7 +32,7 @@ function dialer(){
   window.novaSound?.('handshake');status.textContent='Negoziazione con il modem remoto...';await sleep(4600);
   status.textContent='Verifica di nome utente e password...';await sleep(2200);if(el.querySelector('#du-user').value.trim().toUpperCase()!=='NOVA_USER'||el.querySelector('#du-pass').value!=='nova1999'){window.novaSound?.('error');status.textContent='Nome utente o password non validi.\nIl server NOVANET ha chiuso la connessione.';busy=false;dial.disabled=false;return}
   status.textContent='Registrazione in rete...';await sleep(900);
-  if(!w.isConnected)return;setOnline(true);window.novaSound?.('ding');status.textContent='Connesso a 56.000 bps.';notify('Connesso a NOVANET! Ora puoi navigare e usare NOVA Messenger.');
+  if(!w.isConnected)return;setOnline(true);window.b3pzChallenge?.();window.novaSound?.('ding');status.textContent='Connesso a 56.000 bps.';notify('Connesso a NOVANET! Ora puoi navigare e usare NOVA Messenger.');
   await sleep(1300);if(w.isConnected)w.querySelector('[data-action="close"]').click()};
  num.focus();
 }
